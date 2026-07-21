@@ -1,0 +1,85 @@
+/* 1. 全局统一盒模型，覆盖所有元素和伪元素，布局计算更直观 */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+/* 2. 清除浏览器默认边距，统一空白起点 */
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/* 3. 打通百分比高度依赖链，适配Vue/React等单页应用根节点 */
+html, body, #app, #root {
+  width: 100%;
+  height: 100%;
+}
+
+/* 4. 基础排版优化，提升可读性和跨平台渲染一致性 */
+body {
+  line-height: 1.5;
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 5. 媒体元素统一规则，避免默认底部留白，防止溢出容器 */
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* 6. 表单控件统一继承规则，消除浏览器默认排版差异 */
+input, button, textarea, select, optgroup {
+  font: inherit;
+  font-size: 100%;
+  line-height: 1.15;
+}
+
+/* 7. 文本溢出防护，避免长文本破坏布局 */
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+/* 8. HTML5语义化标签兼容，确保旧浏览器正确识别块级元素 */
+article, aside, details, figcaption, figure, 
+footer, header, hgroup, menu, nav, section {
+  display: block;
+}
+
+/* 9. 清除列表默认样式 */
+ol, ul {
+  list-style: none;
+}
+
+/* 10. 表格样式统一 */
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* 11. 链接样式重置，统一交互状态 */
+a, a:hover, a:visited, a:active {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 12. 根层叠上下文隔离，避免第三方样式意外污染全局 */
+#app, #root {
+  isolation: isolate;
+}
